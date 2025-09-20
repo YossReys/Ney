@@ -1,0 +1,178 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Arial', sans-serif;
+    color: white;
+}
+
+.galaxy-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(ellipse at center, rgba(255,165,0,0.5) 0%, rgba(0,0,0,1) 70%);
+}
+
+.galaxy-core {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(ellipse at center, orange 0%, rgba(255,165,0,0) 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 100px 50px orange;
+    animation: pulse 5s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+}
+
+.stars {
+  position: absolute; /* Es crucial para poder posicionarlas con top/left */
+  width: 5px; /* Ajusta el tamaño de la estrella */
+  height: 5px;
+  background-color: #fff; /* Color blanco o el que prefieras */
+  border-radius: 50%; /* Para que sea un círculo */
+  box-shadow: 0 0 5px 2px rgba(255, 255, 255, 0.8); /* Un poco de brillo */
+  /* Puedes añadir una animación de "parpadeo" o "flotado" general aquí */
+  animation: twinkle 3s infinite alternate;
+}
+
+/* Define la animación de parpadeo (si no la tienes) */
+@keyframes twinkle {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+
+/* Posiciones y animaciones individuales para cada estrella */
+.star1 {
+  top: 10%;
+  left: 80%;
+  animation-delay: 0s; /* Empieza de inmediato */
+  animation-duration: 4s; /* Dura 4s el parpadeo */
+}
+
+.star2 {
+  top: 45%;
+  left: 15%;
+  width: 3px; /* Más pequeña */
+  height: 3px;
+  box-shadow: 0 0 3px 1px rgba(255, 255, 255, 0.7);
+  animation-delay: 1.5s; /* Empieza más tarde */
+  animation-duration: 2.5s; /* Más rápido el parpadeo */
+}
+
+.star3 {
+  top: 70%;
+  left: 60%;
+  animation-delay: 0.8s;
+  animation-duration: 3.5s;
+}
+
+.star4 {
+  top: 20%;
+  left: 30%;
+  width: 7px; /* Más grande */
+  height: 7px;
+  box-shadow: 0 0 7px 3px rgba(255, 255, 255, 0.9);
+  animation-delay: 2.2s;
+  animation-duration: 5s;
+}
+
+/* Y así sucesivamente para cada .starX que añadas */
+
+
+.text-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    pointer-events: none; /* Para que el texto no interfiera con otros elementos si los hubiera */
+}
+
+.love-text {
+    position: absolute;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255,255,255,0.7);
+    animation: floatText 15s infinite ease-in-out alternate;
+    opacity: 0; /* Inicialmente oculto */
+}
+
+/* Estilos base para todas las frases */
+.love-text {
+  position: absolute;
+  font-size: 2em;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+  opacity: 0; /* Inicia invisible */
+  /* Ajusta la duración total de la animación: (número de frases * duración de cada frase) */
+  /* Si cada frase dura 3s, y tenemos 7 frases, el ciclo total es 21s */
+  animation: floatAndFade 21s infinite ease-in-out;
+}
+
+/* Posiciones y retrasos para cada frase */
+/* Asegúrate de que los retrasos se sumen para cubrir la duración total de la animación */
+.text1 { top: 20%; left: 30%; animation-delay: 0s; }
+.text2 { top: 40%; left: 60%; animation-delay: 3s; }
+.text3 { top: 60%; left: 10%; animation-delay: 6s; }
+.text4 { top: 80%; left: 70%; animation-delay: 9s; }
+.text5 { top: 35%; left: 40%; animation-delay: 12s; }
+.text6 { top: 50%; left: 50%; animation-delay: 15s; }
+.text7 { top: 70%; left: 20%; animation-delay: 18s; }
+
+@keyframes floatAndFade {
+  /* 0% a 10% del ciclo total de animación: la frase está invisible y en su posición inicial */
+  0%, 10% {
+    opacity: 0;
+    transform: translateY(0) scale(0.9); /* Ligeramente más pequeña antes de aparecer */
+  }
+
+  /* 10.1% a 12% del ciclo total: fade-in y empieza a flotar */
+  10.1% {
+    opacity: 0;
+    transform: translateY(0) scale(0.9);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1); /* Sube ligeramente */
+  }
+
+  /* 12.1% a 14% del ciclo total: flotando y visible */
+  12.1%, 14% {
+    opacity: 1;
+    transform: translateY(10px) scale(1); /* Baja ligeramente, creando el efecto de flotado */
+  }
+
+  /* 14.1% a 16% del ciclo total: fade-out y vuelve a su posición original */
+  14.1% {
+    opacity: 1;
+    transform: translateY(10px) scale(1);
+  }
+  16% {
+    opacity: 0;
+    transform: translateY(0) scale(0.9); /* Se oculta y vuelve a ser ligeramente más pequeña */
+  }
+
+  /* 16.1% a 100% del ciclo total: la frase permanece invisible hasta el próximo ciclo */
+  16.1%, 100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.9);
+  }
+}
